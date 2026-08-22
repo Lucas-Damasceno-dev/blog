@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Sobre o Engenheiro | LUCAS DAMASCENO // LOGBOOK" description="Especificações de perfil, princípios de engenharia e ecossistema de projetos mantidos por Lucas Damasceno.">
+  <div class="max-w-3xl mx-auto">
+    <!-- Header -->
+    <div class="mb-10 pb-6 border-b-2 border-zinc-900/80 dark:border-white/20">
+      <div class="inline-flex items-center gap-2 px-2.5 py-0.5 bg-zinc-900 text-white dark:bg-white dark:text-black font-mono text-[10px] font-bold mb-3 uppercase">
+        <span>BIO // AUTHOR_SPEC</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-display font-bold text-zinc-900 dark:text-zinc-100 tracking-tight mb-2">
+        Lucas Damasceno
+      </h1>
+      <p class="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+        SOFTWARE ENGINEER • TERMINAL & DISTRIBUTED SYSTEMS • AI WORKFLOWS
+      </p>
+    </div>
+
+    <!-- Content Sections -->
+    <div class="space-y-6">
+      <!-- Section 1: Philosophy -->
+      <div class="p-6 border border-zinc-900/80 dark:border-white/20 bg-white dark:bg-[#11131c] shadow-tactile">
+        <h2 class="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100 mb-3 flex items-center gap-2">
+          <span class="text-blue-600 dark:text-emerald-400 font-mono">// 01.</span>
+          <span>Princípios de Engenharia</span>
+        </h2>
+        <p class="text-sm text-zinc-700 dark:text-zinc-300 font-sans leading-relaxed mb-4">
+          Acredito em <strong>software determinístico, rápido e sem dependências desnecessárias</strong>. Minha atuação foca na construção de ferramentas eficientes que reduzem o atrito no terminal e no design de sistemas resilientes através de código limpo e testes rigorosos.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+          <div class="p-3 bg-zinc-50 dark:bg-[#161924] border border-zinc-200 dark:border-zinc-800">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">TERMINAL_FIRST</span>
+            <span class="text-zinc-500 dark:text-zinc-400">TUIs em Go (Bubbletea) e Rust (Ratatui), compilação estática sem runtime pesado.</span>
+          </div>
+          <div class="p-3 bg-zinc-50 dark:bg-[#161924] border border-zinc-200 dark:border-zinc-800">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">DETERMINISTIC_AI</span>
+            <span class="text-zinc-500 dark:text-zinc-400">Multi-agentes estruturados em grafos direcionados com LangGraph e validação contínua.</span>
+          </div>
+          <div class="p-3 bg-zinc-50 dark:bg-[#161924] border border-zinc-200 dark:border-zinc-800">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">INFRA_DECLARATIVE</span>
+            <span class="text-zinc-500 dark:text-zinc-400">NixOS, Dotfiles reproduzíveis, containers Docker estritamente isolados.</span>
+          </div>
+          <div class="p-3 bg-zinc-50 dark:bg-[#161924] border border-zinc-200 dark:border-zinc-800">
+            <span class="font-bold text-zinc-900 dark:text-zinc-100 block mb-1">SYSTEMS_SCALE</span>
+            <span class="text-zinc-500 dark:text-zinc-400">Microsserviços Spring Boot 3, Angular moderno e APIs FastAPI de alto throughput.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Projects Spec -->
+      <div class="p-6 border border-zinc-900/80 dark:border-white/20 bg-white dark:bg-[#11131c] shadow-tactile">
+        <h2 class="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100 mb-4 flex items-center gap-2">
+          <span class="text-blue-600 dark:text-emerald-400 font-mono">// 02.</span>
+          <span>Ecossistema do Portfólio (22 Módulos)</span>
+        </h2>
+        <ul class="space-y-3 text-xs font-mono">
+          <li class="p-3 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-zinc-900 dark:text-zinc-100">CONDUCTOR (Go)</span>
+              <p class="text-zinc-500 dark:text-zinc-400 font-sans text-xs mt-0.5">TUI para gestão concorrente de múltiplos repositórios e Git Worktrees paralelos.</p>
+            </div>
+            <span class="px-2 py-0.5 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shrink-0 font-bold">CLI/TUI</span>
+          </li>
+          <li class="p-3 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-zinc-900 dark:text-zinc-100">LOOPFORGE (Python)</span>
+              <p class="text-zinc-500 dark:text-zinc-400 font-sans text-xs mt-0.5">Framework de agentes autônomos em grafos cíclicos com LangGraph e validação automática.</p>
+            </div>
+            <span class="px-2 py-0.5 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shrink-0 font-bold">AI/AGENTS</span>
+          </li>
+          <li class="p-3 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-zinc-900 dark:text-zinc-100">DIAGRAMCRAFT (Tauri v2 + React 19)</span>
+              <p class="text-zinc-500 dark:text-zinc-400 font-sans text-xs mt-0.5">Architecture Modeling Studio nativo de alta performance com engine WebGL/Canvas.</p>
+            </div>
+            <span class="px-2 py-0.5 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shrink-0 font-bold">DESKTOP</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Section 3: Connect -->
+      <div class="p-6 border-2 border-zinc-900 dark:border-white bg-zinc-900 text-white dark:bg-white dark:text-black shadow-tactile flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="font-display font-bold text-base mb-0.5">Vamos colaborar?</h3>
+          <p class="text-xs font-mono opacity-80">Explore o código fonte ou envie uma mensagem no GitHub.</p>
+        </div>
+        <a
+          href="https://github.com/lucas-damasceno-dev"
+          target="_blank"
+          rel="noopener"
+          class="px-4 py-2 bg-white text-zinc-950 dark:bg-zinc-950 dark:text-white font-mono text-xs font-bold uppercase tracking-wider btn-tactile"
+        >
+          GITHUB://LUCAS-DAMASCENO-DEV ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

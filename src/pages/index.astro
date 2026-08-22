@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TerminalWidget from '../components/TerminalWidget.astro';
+import InteractivePostList from '../components/InteractivePostList.astro';
+import TagBadge from '../components/TagBadge.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const sortedPosts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+// Top Tags
+const tagCounts: Record<string, number> = {};
+allPosts.forEach((post) => {
+  post.data.tags.forEach((tag) => {
+    const normalized = tag.toLowerCase();
+    tagCounts[normalized] = (tagCounts[normalized] || 0) + 1;
+  });
+});
+const topTags = Object.entries(tagCounts)
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 8);
+---
+<BaseLayout>
+  <!-- Architectural Hero / Masthead -->
+  <section class="mb-10 sm:mb-14">
+    <div class="relative border-2 border-zinc-900 dark:border-white/20 bg-white dark:bg-[#10121a] p-6 sm:p-10 shadow-tactile-lg bg-blueprint">
+      <!-- Technical Corner Crosshairs -->
+      <span class="absolute top-2 left-2 text-xs font-mono text-zinc-400 select-none">+</span>
+      <span class="absolute top-2 right-2 text-xs font-mono text-zinc-400 select-none">+</span>
+      <span class="absolute bottom-2 left-2 text-xs font-mono text-zinc-400 select-none">+</span>
+      <span class="absolute bottom-2 right-2 text-xs font-mono text-zinc-400 select-none">+</span>
+
+      <div class="max-w-3xl">
+        <!-- Stamp Indicator -->
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-zinc-900 text-white dark:bg-white dark:text-black font-mono text-[11px] font-bold mb-6 tracking-wider shadow-tactile-sm">
+          <span>// MANIFESTO DE ENGENHARIA</span>
+          <span>•</span>
+          <span class="text-amber-400 dark:text-emerald-600 font-extrabold">VOL. 2026</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-display font-extrabold text-zinc-950 dark:text-white tracking-tight leading-[1.1] mb-6">
+          Sistemas distribuídos, <span class="underline decoration-blue-600 dark:decoration-emerald-400 decoration-3 underline-offset-4">ferramentas de terminal</span> e agentes autônomos.
+        </h1>
+
+        <p class="text-base sm:text-lg text-zinc-700 dark:text-zinc-300 font-sans leading-relaxed mb-8">
+          Registro técnico e laboratório de arquitetura mantido por <strong>Lucas Damasceno</strong>. Dossiês práticos, benchmarks e estudos de implementação em Go, Rust, LangGraph e ecossistemas Linux/NixOS.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="/blog"
+            class="px-5 py-2.5 border-2 border-zinc-900 dark:border-white bg-zinc-900 text-white dark:bg-white dark:text-black font-mono text-xs font-bold uppercase tracking-wider btn-tactile cursor-pointer"
+          >
+            CONSULTAR REGISTROS ({allPosts.length}) →
+          </a>
+          <a
+            href="/about"
+            class="px-5 py-2.5 border-2 border-zinc-900/80 dark:border-white/40 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white font-mono text-xs font-bold uppercase tracking-wider btn-tactile"
+          >
+            PERFIL DO AUTOR
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Terminal Playground -->
+  <section class="mb-14">
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-zinc-900/20 dark:border-white/10 font-mono">
+      <h2 class="text-xs font-bold text-zinc-900 dark:text-zinc-200 uppercase tracking-wider flex items-center gap-2">
+        <span>⚡</span> INTERFACE CLI DO PORTFÓLIO (INTERATIVO)
+      </h2>
+      <span class="text-[10px] text-zinc-500">// EMULAÇÃO_SHELL</span>
+    </div>
+    <TerminalWidget />
+  </section>
+
+  <!-- Technical Spec Summary / System Metrics -->
+  <section class="mb-14 grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+    <div class="p-3.5 border border-zinc-900/40 dark:border-white/15 bg-white dark:bg-[#11131c] shadow-tactile-sm">
+      <span class="text-zinc-400 dark:text-zinc-500 block text-[10px] uppercase font-bold">// TOTAL_PROJETOS</span>
+      <span class="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100">22 Módulos</span>
+    </div>
+    <div class="p-3.5 border border-zinc-900/40 dark:border-white/15 bg-white dark:bg-[#11131c] shadow-tactile-sm">
+      <span class="text-zinc-400 dark:text-zinc-500 block text-[10px] uppercase font-bold">// CORE_STACK</span>
+      <span class="font-display font-bold text-lg text-blue-600 dark:text-emerald-400">Go • Rust • Python</span>
+    </div>
+    <div class="p-3.5 border border-zinc-900/40 dark:border-white/15 bg-white dark:bg-[#11131c] shadow-tactile-sm">
+      <span class="text-zinc-400 dark:text-zinc-500 block text-[10px] uppercase font-bold">// AMBIENTE</span>
+      <span class="font-display font-bold text-lg text-zinc-900 dark:text-zinc-100">NixOS / Linux</span>
+    </div>
+    <div class="p-3.5 border border-zinc-900/40 dark:border-white/15 bg-white dark:bg-[#11131c] shadow-tactile-sm">
+      <span class="text-zinc-400 dark:text-zinc-500 block text-[10px] uppercase font-bold">// RENDERING</span>
+      <span class="font-display font-bold text-lg text-amber-600 dark:text-amber-400">Astro v5 (SSG)</span>
+    </div>
+  </section>
+
+  <!-- Interactive Specifications Catalog -->
+  <section class="mb-14">
+    <div class="flex items-center justify-between pb-2 mb-6 border-b border-zinc-900/20 dark:border-white/10 font-mono">
+      <h2 class="text-xs font-bold text-zinc-900 dark:text-zinc-200 uppercase tracking-wider">
+        // REGISTROS TÉCNICOS & EXPLORADOR INTERATIVO
+      </h2>
+      <a href="/tags" class="text-xs text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-emerald-400">
+        VER TAXONOMIA COMPLETA ({Object.keys(tagCounts).length}) ↗
+      </a>
+    </div>
+
+    <InteractivePostList posts={sortedPosts} />
+  </section>
+</BaseLayout>

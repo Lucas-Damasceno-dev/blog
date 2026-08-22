@@ -1,0 +1,66 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const filteredHeadings = headings.filter((h) => h.depth > 1 && h.depth < 4);
+---
+{filteredHeadings.length > 0 && (
+  <nav class="border border-zinc-900/80 dark:border-white/20 bg-white dark:bg-[#11131c] p-5 shadow-tactile sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
+    <div class="flex items-center justify-between font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4 pb-2 border-b border-zinc-900/20 dark:border-white/10">
+      <span>// ÍNDICE DO DOCUMENTO</span>
+      <span class="text-[10px] px-1 bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">TOC</span>
+    </div>
+    <ul class="space-y-2 text-xs font-mono">
+      {filteredHeadings.map((heading, i) => (
+        <li class={heading.depth === 3 ? 'pl-3 border-l-2 border-zinc-200 dark:border-zinc-800' : ''}>
+          <a
+            href={`#${heading.slug}`}
+            class="toc-link block text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-emerald-400 transition-colors leading-relaxed py-0.5"
+            data-slug={heading.slug}
+          >
+            <span class="text-zinc-400 dark:text-zinc-600 mr-1">§{i + 1}</span> {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<script is:inline>
+  function setupTOC() {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            document.querySelectorAll('.toc-link').forEach((link) => {
+              if (link.getAttribute('data-slug') === id) {
+                link.classList.add('text-blue-600', 'dark:text-emerald-400', 'font-bold');
+                link.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+              } else {
+                link.classList.remove('text-blue-600', 'dark:text-emerald-400', 'font-bold');
+                link.classList.add('text-zinc-600', 'dark:text-zinc-400');
+              }
+            });
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -60% 0px' }
+    );
+
+    document.querySelectorAll('article h2, article h3').forEach((heading) => {
+      observer.observe(heading);
+    });
+  }
+
+  setupTOC();
+  document.addEventListener('astro:after-swap', setupTOC);
+</script>

@@ -1,0 +1,260 @@
+---
+import PostCard from './PostCard.astro';
+import { formatDate } from '../utils/formatDate';
+import { getReadingTime } from '../utils/readingTime';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { posts } = Astro.props;
+
+// Collect tags
+const allTags = new Set<string>();
+posts.forEach((p) => p.data.tags.forEach((t) => allTags.add(t.toLowerCase())));
+const tagList = Array.from(allTags);
+---
+<div id="interactive-post-section" class="space-y-6">
+  <!-- Interactive Toolbar -->
+  <div class="p-4 border-2 border-zinc-900/80 dark:border-white/20 bg-white dark:bg-[#11131c] shadow-tactile flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 font-mono text-xs">
+    <!-- Search Filter -->
+    <div class="flex items-center gap-2 flex-1 border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#161a26] px-3 py-2">
+      <span class="text-zinc-400 font-bold">&gt;</span>
+      <input
+        id="inline-post-search"
+        type="text"
+        placeholder="filtrar especificações por título ou palavra-chave..."
+        class="w-full bg-transparent text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none text-xs"
+        autocomplete="off"
+      />
+    </div>
+
+    <!-- View Mode Switcher -->
+    <div class="flex items-center gap-2 shrink-0">
+      <span class="text-zinc-500 hidden sm:inline text-[11px] font-bold">MODO_VISÃO:</span>
+      <div class="flex border border-zinc-900 dark:border-white/20 bg-zinc-100 dark:bg-zinc-800">
+        <button
+          id="view-grid-btn"
+          type="button"
+          class="px-3 py-1.5 bg-zinc-900 text-white dark:bg-white dark:text-black font-bold text-[11px] cursor-pointer flex items-center gap-1.5 transition-all"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />
+          </svg>
+          <span>GRID</span>
+        </button>
+        <button
+          id="view-table-btn"
+          type="button"
+          class="px-3 py-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-bold text-[11px] cursor-pointer flex items-center gap-1.5 transition-all"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>TABELA</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tag Filter Bar -->
+  <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+    <span class="text-zinc-500 font-bold text-[11px] mr-1">// TAGS:</span>
+    <button
+      type="button"
+      class="tag-filter-btn px-2.5 py-1 bg-zinc-900 text-white dark:bg-white dark:text-black font-bold border border-zinc-900 dark:border-white shadow-tactile-sm cursor-pointer"
+      data-tag="all"
+    >
+      [TODAS]
+    </button>
+    {tagList.map((tag) => (
+      <button
+        type="button"
+        class="tag-filter-btn px-2.5 py-1 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white border border-zinc-300 dark:border-zinc-700/80 shadow-tactile-sm cursor-pointer"
+        data-tag={tag}
+      >
+        #{tag}
+      </button>
+    ))}
+  </div>
+
+  <!-- Grid View Container -->
+  <div id="posts-grid-view" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {posts.map((post, idx) => (
+      <div class="post-item-wrapper" data-title={post.data.title.toLowerCase()} data-tags={post.data.tags.join(',').toLowerCase()} data-desc={post.data.description.toLowerCase()}>
+        <PostCard post={post} index={idx + 1} />
+      </div>
+    ))}
+  </div>
+
+  <!-- Table View Container (hidden by default) -->
+  <div id="posts-table-view" class="hidden overflow-x-auto border-2 border-zinc-900 dark:border-white/20 bg-white dark:bg-[#11131c] shadow-tactile font-mono text-xs">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b-2 border-zinc-900 dark:border-white/20 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 font-bold text-[11px] uppercase">
+          <th class="p-3 border-r border-zinc-300 dark:border-zinc-800">REF</th>
+          <th class="p-3 border-r border-zinc-300 dark:border-zinc-800">TÍTULO DA ESPECIFICAÇÃO</th>
+          <th class="p-3 border-r border-zinc-300 dark:border-zinc-800 hidden sm:table-cell">MÓDULOS</th>
+          <th class="p-3 border-r border-zinc-300 dark:border-zinc-800 hidden md:table-cell">DATA</th>
+          <th class="p-3 border-r border-zinc-300 dark:border-zinc-800">LEITURA</th>
+          <th class="p-3 text-right">AÇÃO</th>
+        </tr>
+      </thead>
+      <tbody>
+        {posts.map((post, idx) => {
+          const readingTime = getReadingTime(post.body || '');
+          const refIndex = String(idx + 1).padStart(2, '0');
+          return (
+            <tr
+              class="table-item-row border-b border-zinc-200 dark:border-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+              data-title={post.data.title.toLowerCase()}
+              data-tags={post.data.tags.join(',').toLowerCase()}
+              data-desc={post.data.description.toLowerCase()}
+            >
+              <td class="p-3 font-bold text-zinc-500 border-r border-zinc-200 dark:border-zinc-800">
+                SPEC_{refIndex}
+              </td>
+              <td class="p-3 font-bold font-display text-zinc-900 dark:text-zinc-100 border-r border-zinc-200 dark:border-zinc-800">
+                <a href={`/blog/${post.id}`} class="hover:text-blue-600 dark:hover:text-emerald-400 hover:underline">
+                  {post.data.title}
+                </a>
+              </td>
+              <td class="p-3 border-r border-zinc-200 dark:border-zinc-800 hidden sm:table-cell">
+                <div class="flex flex-wrap gap-1">
+                  {post.data.tags.slice(0, 2).map((t) => (
+                    <span class="px-1.5 py-0.2 bg-zinc-100 dark:bg-zinc-800 text-[10px] text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-zinc-700">
+                      #{t}
+                    </span>
+                  ))}
+                </div>
+              </td>
+              <td class="p-3 text-zinc-500 dark:text-zinc-400 border-r border-zinc-200 dark:border-zinc-800 hidden md:table-cell">
+                {formatDate(post.data.pubDate)}
+              </td>
+              <td class="p-3 text-zinc-500 dark:text-zinc-400 border-r border-zinc-200 dark:border-zinc-800">
+                {readingTime}
+              </td>
+              <td class="p-3 text-right font-bold">
+                <a href={`/blog/${post.id}`} class="text-blue-600 dark:text-emerald-400 hover:underline">
+                  VER ↗
+                </a>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Empty Search Feedback -->
+  <div id="no-posts-alert" class="p-8 border-2 border-dashed border-zinc-300 dark:border-zinc-700 text-center font-mono text-xs text-zinc-500 hidden">
+    [!] Nenhuma especificação corresponde aos filtros selecionados.
+  </div>
+</div>
+
+<script is:inline>
+  function setupInteractiveList() {
+    const searchInput = document.getElementById('inline-post-search');
+    const gridView = document.getElementById('posts-grid-view');
+    const tableView = document.getElementById('posts-table-view');
+    const viewGridBtn = document.getElementById('view-grid-btn');
+    const viewTableBtn = document.getElementById('view-table-btn');
+    const tagBtns = document.querySelectorAll('.tag-filter-btn');
+    const gridItems = document.querySelectorAll('.post-item-wrapper');
+    const tableItems = document.querySelectorAll('.table-item-row');
+    const noPostsAlert = document.getElementById('no-posts-alert');
+
+    let activeTag = 'all';
+    let searchQuery = '';
+
+    function applyFilters() {
+      let visibleCount = 0;
+
+      gridItems.forEach((item) => {
+        const title = item.getAttribute('data-title') || '';
+        const tags = item.getAttribute('data-tags') || '';
+        const desc = item.getAttribute('data-desc') || '';
+
+        const matchesTag = activeTag === 'all' || tags.includes(activeTag);
+        const matchesQuery = !searchQuery || title.includes(searchQuery) || tags.includes(searchQuery) || desc.includes(searchQuery);
+
+        if (matchesTag && matchesQuery) {
+          item.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      tableItems.forEach((item) => {
+        const title = item.getAttribute('data-title') || '';
+        const tags = item.getAttribute('data-tags') || '';
+        const desc = item.getAttribute('data-desc') || '';
+
+        const matchesTag = activeTag === 'all' || tags.includes(activeTag);
+        const matchesQuery = !searchQuery || title.includes(searchQuery) || tags.includes(searchQuery) || desc.includes(searchQuery);
+
+        if (matchesTag && matchesQuery) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      if (noPostsAlert) {
+        if (visibleCount === 0) {
+          noPostsAlert.classList.remove('hidden');
+        } else {
+          noPostsAlert.classList.add('hidden');
+        }
+      }
+    }
+
+    searchInput?.addEventListener('input', (e) => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      applyFilters();
+    });
+
+    tagBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tagBtns.forEach((b) => {
+          b.classList.remove('bg-zinc-900', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-zinc-900', 'dark:border-white');
+          b.classList.add('bg-white', 'dark:bg-zinc-900', 'text-zinc-700', 'dark:text-zinc-300', 'border-zinc-300', 'dark:border-zinc-700/80');
+        });
+
+        btn.classList.add('bg-zinc-900', 'text-white', 'dark:bg-white', 'dark:text-black', 'border-zinc-900', 'dark:border-white');
+        btn.classList.remove('bg-white', 'dark:bg-zinc-900', 'text-zinc-700', 'dark:text-zinc-300', 'border-zinc-300', 'dark:border-zinc-700/80');
+
+        activeTag = btn.getAttribute('data-tag') || 'all';
+        applyFilters();
+      });
+    });
+
+    // View Switching
+    viewGridBtn?.addEventListener('click', () => {
+      gridView?.classList.remove('hidden');
+      tableView?.classList.add('hidden');
+
+      viewGridBtn.classList.add('bg-zinc-900', 'text-white', 'dark:bg-white', 'dark:text-black');
+      viewGridBtn.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+
+      viewTableBtn?.classList.remove('bg-zinc-900', 'text-white', 'dark:bg-white', 'dark:text-black');
+      viewTableBtn?.classList.add('text-zinc-600', 'dark:text-zinc-400');
+    });
+
+    viewTableBtn?.addEventListener('click', () => {
+      gridView?.classList.add('hidden');
+      tableView?.classList.remove('hidden');
+
+      viewTableBtn.classList.add('bg-zinc-900', 'text-white', 'dark:bg-white', 'dark:text-black');
+      viewTableBtn.classList.remove('text-zinc-600', 'dark:text-zinc-400');
+
+      viewGridBtn?.classList.remove('bg-zinc-900', 'text-white', 'dark:bg-white', 'dark:text-black');
+      viewGridBtn?.classList.add('text-zinc-600', 'dark:text-zinc-400');
+    });
+  }
+
+  setupInteractiveList();
+  document.addEventListener('astro:after-swap', setupInteractiveList);
+</script>

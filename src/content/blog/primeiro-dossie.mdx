@@ -1,0 +1,49 @@
+---
+title: "Estrutura e Arquitetura do Meu Primeiro Dossiê"
+description: "Dossiê introdutório demonstrando a estrutura padrão, blocos de código e boas práticas para publicação neste logbook."
+pubDate: 2026-08-22
+tags: ["engenharia", "arquitetura", "sistemas"]
+featured: true
+draft: false
+author: "Lucas Damasceno"
+---
+
+Este é o modelo de referência (*shape*) para criação de novos dossiês técnicos neste logbook. Todo artigo pode conter seções com títulos (`##`), blocos de código com destaque de sintaxe, listas e chamadas técnicas.
+
+## 1. Contexto e Motivação
+
+Descreva aqui o problema de engenharia que motivou o estudo ou a construção do projeto.
+
+- **Problema central:** Identificação de gargalos de latência, escalabilidade ou produtividade.
+- **Abordagem proposta:** Escolha das tecnologias, linguagens e paradigmas de arquitetura.
+
+## 2. Implementação & Código de Exemplo
+
+Você pode incluir blocos de código em qualquer linguagem suportada pelo Shiki (Go, Rust, Python, TypeScript, C, Shell, etc.):
+
+```rust
+// Exemplo de código em Rust
+pub fn execute_pipeline(task_id: &str) -> Result<(), String> {
+    println!("[SYS] Inicializando pipeline de engenharia: {}", task_id);
+    Ok(())
+}
+```
+
+```go
+// Exemplo de código em Go
+package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("[SYS] Logbook operacional")
+}
+```
+
+## 3. Métricas e Resultados
+
+Documente os resultados práticos obtidos (benchmarks, redução de tempo de execução, facilidade de manutenção):
+
+1. **Eficiência:** Redução de consumo de memória ou tempo de build.
+2. **Determinismo:** Isolamento de falhas e garantia de reprodutibilidade.
+3. **Conclusão:** Próximos passos e links para os repositórios no GitHub.

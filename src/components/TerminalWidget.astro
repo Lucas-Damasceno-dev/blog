@@ -1,0 +1,170 @@
+---
+---
+<div class="border-2 border-zinc-900 dark:border-white/20 bg-zinc-950 text-zinc-100 shadow-tactile-lg overflow-hidden font-mono text-xs my-8">
+  <!-- Terminal Top Bar -->
+  <div class="flex items-center justify-between px-3 py-2 bg-zinc-900 border-b border-zinc-800 text-zinc-400 select-none">
+    <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500/80 inline-block"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80 inline-block"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-green-500/80 inline-block"></span>
+      </div>
+      <span class="text-[11px] font-bold text-zinc-300 ml-2">lucas@damasceno-dev: ~/portfolio</span>
+    </div>
+    <div class="text-[10px] text-zinc-500 hidden sm:block">
+      zsh • tty1 • v2026.08
+    </div>
+  </div>
+
+  <!-- Terminal Body / Output -->
+  <div id="term-body" class="p-4 space-y-2 max-h-64 overflow-y-auto font-mono text-xs leading-relaxed">
+    <div class="text-zinc-400">
+      <span class="text-emerald-400 font-bold">[SYS_READY]</span> Conector do portfólio inicializado com 22 nós de software.
+    </div>
+    <div class="text-zinc-500 text-[11px]">
+      Digite <span class="text-yellow-400 font-bold">help</span> para comandos ou clique nos atalhos:
+    </div>
+
+    <!-- Quick clickable commands -->
+    <div class="flex flex-wrap gap-1.5 pt-1 pb-2">
+      <button type="button" class="term-quick-btn px-2 py-0.5 bg-zinc-900 hover:bg-zinc-800 text-cyan-400 border border-zinc-700 text-[11px] rounded-xs cursor-pointer transition-colors" data-cmd="projects">
+        $ projects
+      </button>
+      <button type="button" class="term-quick-btn px-2 py-0.5 bg-zinc-900 hover:bg-zinc-800 text-purple-400 border border-zinc-700 text-[11px] rounded-xs cursor-pointer transition-colors" data-cmd="stack">
+        $ stack
+      </button>
+      <button type="button" class="term-quick-btn px-2 py-0.5 bg-zinc-900 hover:bg-zinc-800 text-emerald-400 border border-zinc-700 text-[11px] rounded-xs cursor-pointer transition-colors" data-cmd="spec conductor">
+        $ spec conductor
+      </button>
+      <button type="button" class="term-quick-btn px-2 py-0.5 bg-zinc-900 hover:bg-zinc-800 text-amber-400 border border-zinc-700 text-[11px] rounded-xs cursor-pointer transition-colors" data-cmd="clear">
+        $ clear
+      </button>
+    </div>
+
+    <!-- Dynamic Output Area -->
+    <div id="term-history" class="space-y-2"></div>
+
+    <!-- Active Input Line -->
+    <form id="term-form" class="flex items-center gap-2 pt-1">
+      <span class="text-emerald-400 font-bold shrink-0">lucas@portfolio:~$</span>
+      <input
+        id="term-input"
+        type="text"
+        placeholder="digite um comando..."
+        class="w-full bg-transparent text-white focus:outline-none font-mono text-xs placeholder-zinc-600"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </form>
+  </div>
+</div>
+
+<script is:inline>
+  function setupTerminal() {
+    const form = document.getElementById('term-form');
+    const input = document.getElementById('term-input');
+    const history = document.getElementById('term-history');
+    const body = document.getElementById('term-body');
+    const quickBtns = document.querySelectorAll('.term-quick-btn');
+
+    const commands = {
+      help: `
+<div class="text-zinc-300">
+  <span class="text-yellow-400 font-bold">Comandos Disponíveis:</span><br/>
+  • <span class="text-cyan-400">projects</span> : Lista módulos em destaque do portfólio<br/>
+  • <span class="text-purple-400">stack</span>    : Mostra ecossistemas e linguagens utilizadas<br/>
+  • <span class="text-emerald-400">spec &lt;nome&gt;</span>: Exibe detalhes de um projeto (ex: conductor, loopforge)<br/>
+  • <span class="text-blue-400">articles</span> : Lista os artigos mais recentes<br/>
+  • <span class="text-red-400">clear</span>    : Limpa a tela do terminal
+</div>`,
+      projects: `
+<div class="text-zinc-300">
+  <span class="text-cyan-400 font-bold">Projetos no Portfólio (22 Total):</span><br/>
+  1. <strong class="text-white">conductor</strong> [Go/TUI] → Orquestrador de repos & Git Worktrees paralelos<br/>
+  2. <strong class="text-white">LoopForge</strong> [Python/LangGraph] → Pipelines de agentes com DAGs cíclicas<br/>
+  3. <strong class="text-white">DiagramCraft</strong> [Tauri/React 19] → Studio desktop de arquitetura<br/>
+  4. <strong class="text-white">SmartFleet-Hub</strong> [Spring Boot/Angular] → Gestão telemática empresarial<br/>
+  5. <strong class="text-white">proc-hud</strong> [Rust/Ratatui] → Monitor HUD de processos do Linux
+</div>`,
+      stack: `
+<div class="text-zinc-300">
+  <span class="text-purple-400 font-bold">Stack de Engenharia:</span><br/>
+  • <strong class="text-white">Low-Level & CLI:</strong> Go, Rust, Bubbletea, Ratatui, Crossterm<br/>
+  • <strong class="text-white">Inteligência Artificial:</strong> Python, LangGraph, LLM DAGs, RAG<br/>
+  • <strong class="text-white">Backend & APIs:</strong> Spring Boot 3, FastAPI, PostgreSQL, Redis<br/>
+  • <strong class="text-white">Frontend & Web:</strong> Astro 5, React 19, Angular, Tailwind CSS v4<br/>
+  • <strong class="text-white">Sistema & Infra:</strong> NixOS, Docker, Linux Kernel cgroups
+</div>`,
+      'spec conductor': `
+<div class="p-2 border border-zinc-800 bg-zinc-900/60 text-zinc-300">
+  <span class="text-emerald-400 font-bold">SPEC: conductor (Go v1.23)</span><br/>
+  Status: Ativo // Binário Estático // TEA (The Elm Architecture)<br/>
+  Propósito: Permite alternar entre dezenas de worktrees sem sobrecarga.<br/>
+  <a href="/blog/conductor-tui-git-worktrees" class="text-cyan-400 underline font-bold">→ Abrir Dossiê Completo</a>
+</div>`,
+      'spec loopforge': `
+<div class="p-2 border border-zinc-800 bg-zinc-900/60 text-zinc-300">
+  <span class="text-purple-400 font-bold">SPEC: LoopForge (Python / LangGraph)</span><br/>
+  Status: Ativo // DAGs Cíclicas // Validação de Tipos Pydantic<br/>
+  Propósito: Elimina alucinações de IA com loops de verificação e linter.<br/>
+  <a href="/blog/loopforge-ai-multiagent-dag" class="text-cyan-400 underline font-bold">→ Abrir Dossiê Completo</a>
+</div>`,
+      articles: `
+<div class="text-zinc-300">
+  <span class="text-blue-400 font-bold">Últimos Dossiês:</span><br/>
+  • <a href="/blog/conductor-tui-git-worktrees" class="hover:underline text-white">1. Conductor: Git Worktrees com Go</a><br/>
+  • <a href="/blog/loopforge-ai-multiagent-dag" class="hover:underline text-white">2. LoopForge: Pipelines de Agentes com LangGraph</a><br/>
+  • <a href="/blog/diagramcraft-tauri-react-canvas" class="hover:underline text-white">3. DiagramCraft: Tauri v2 + React 19</a><br/>
+  • <a href="/blog/astro-tailwind-v4-modern-blog" class="hover:underline text-white">4. Arquitetura deste Blog (Astro 5 + Tailwind 4)</a>
+</div>`,
+    };
+
+    function runCmd(cmdText) {
+      const clean = cmdText.trim().toLowerCase();
+      if (!clean) return;
+
+      if (clean === 'clear') {
+        history.innerHTML = '';
+        if (input) input.value = '';
+        return;
+      }
+
+      const item = document.createElement('div');
+      item.className = 'space-y-1';
+
+      const promptLine = document.createElement('div');
+      promptLine.className = 'flex items-center gap-2 text-zinc-400';
+      promptLine.innerHTML = `<span class="text-emerald-400 font-bold">lucas@portfolio:~$</span> <span class="text-white">${clean}</span>`;
+      item.appendChild(promptLine);
+
+      const responseLine = document.createElement('div');
+      if (commands[clean]) {
+        responseLine.innerHTML = commands[clean];
+      } else if (clean.startsWith('spec ')) {
+        responseLine.innerHTML = `<span class="text-red-400 font-bold">[ERRO]</span> Projeto não encontrado. Tente 'spec conductor' ou 'spec loopforge'.`;
+      } else {
+        responseLine.innerHTML = `<span class="text-red-400 font-bold">[ERRO]</span> Comando '${clean}' não reconhecido. Digite <span class="text-yellow-400 font-bold">help</span> para opções.`;
+      }
+
+      item.appendChild(responseLine);
+      history.appendChild(item);
+      if (input) input.value = '';
+      if (body) body.scrollTop = body.scrollHeight;
+    }
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (input) runCmd(input.value);
+    });
+
+    quickBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cmd = btn.getAttribute('data-cmd');
+        if (cmd) runCmd(cmd);
+      });
+    });
+  }
+
+  setupTerminal();
+  document.addEventListener('astro:after-swap', setupTerminal);
+</script>

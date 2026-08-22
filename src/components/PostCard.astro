@@ -1,0 +1,85 @@
+---
+import TagBadge from './TagBadge.astro';
+import { formatDate } from '../utils/formatDate';
+import { getReadingTime } from '../utils/readingTime';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  index?: number;
+  featured?: boolean;
+}
+
+const { post, index = 1, featured = false } = Astro.props;
+const { title, description, pubDate, tags } = post.data;
+const readingTime = getReadingTime(post.body || '');
+const formattedIndex = String(index).padStart(2, '0');
+---
+<article class={`group relative border border-zinc-900/80 dark:border-white/20 bg-white dark:bg-[#11131c] transition-all duration-150 ${
+  featured
+    ? 'p-6 sm:p-8 shadow-tactile-lg hover:-translate-y-1 bg-gradient-to-br from-white via-amber-50/20 to-white dark:from-[#131724] dark:via-[#11131c] dark:to-[#181d2d]'
+    : 'p-5 sm:p-6 shadow-tactile hover:-translate-y-1'
+}`}>
+  <!-- Corner Crosshairs -->
+  <span class="absolute top-1 left-1.5 text-[10px] font-mono text-zinc-400 dark:text-zinc-600 pointer-events-none select-none">+</span>
+  <span class="absolute top-1 right-1.5 text-[10px] font-mono text-zinc-400 dark:text-zinc-600 pointer-events-none select-none">+</span>
+  <span class="absolute bottom-1 left-1.5 text-[10px] font-mono text-zinc-400 dark:text-zinc-600 pointer-events-none select-none">+</span>
+  <span class="absolute bottom-1 right-1.5 text-[10px] font-mono text-zinc-400 dark:text-zinc-600 pointer-events-none select-none">+</span>
+
+  <div class="flex flex-col h-full justify-between gap-5">
+    <div>
+      <!-- Dossier Metadata Header -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-dashed border-zinc-300 dark:border-zinc-800 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+        <div class="flex items-center gap-2 font-bold text-zinc-900 dark:text-zinc-200">
+          <span class="px-1.5 py-0.5 bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 text-[10px]">
+            SPEC // {formattedIndex}
+          </span>
+          {featured && (
+            <span class="px-1.5 py-0.5 bg-amber-400 text-black font-bold text-[10px] uppercase">
+              ★ DESTAQUE
+            </span>
+          )}
+        </div>
+        <div class="flex items-center gap-2">
+          <time datetime={pubDate.toISOString()}>
+            {formatDate(pubDate)}
+          </time>
+          <span>•</span>
+          <span>{readingTime}</span>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <h2 class={`font-display font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-emerald-400 transition-colors mb-3 leading-snug ${
+        featured ? 'text-xl sm:text-2xl' : 'text-lg sm:text-xl'
+      }`}>
+        <a href={`/blog/${post.id}`} class="after:absolute after:inset-0">
+          {title}
+        </a>
+      </h2>
+
+      <!-- Description -->
+      <p class="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3 leading-relaxed font-sans">
+        {description}
+      </p>
+    </div>
+
+    <!-- Footer of Card: Tags & Read Prompt -->
+    <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2 z-10">
+      <div class="flex flex-wrap gap-1.5">
+        {tags.slice(0, 3).map((tag) => (
+          <TagBadge tag={tag} />
+        ))}
+        {tags.length > 3 && (
+          <span class="text-xs font-mono text-zinc-400 dark:text-zinc-500 self-center px-1">
+            +{tags.length - 3}
+          </span>
+        )}
+      </div>
+
+      <span class="text-xs font-mono font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-emerald-400 flex items-center gap-1">
+        ABRIR_DOC ↗
+      </span>
+    </div>
+  </div>
+</article>

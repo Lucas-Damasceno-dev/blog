@@ -1,0 +1,25 @@
+---
+interface Props {
+  tag: string;
+  count?: number;
+  active?: boolean;
+}
+
+const { tag, count, active = false } = Astro.props;
+---
+<a
+  href={`/tags/${tag.toLowerCase()}`}
+  class={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono border transition-all ${
+    active
+      ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 border-zinc-900 dark:border-white font-bold shadow-tactile-sm'
+      : 'bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700/80 hover:border-zinc-900 dark:hover:border-white hover:text-black dark:hover:text-white shadow-tactile-sm'
+  }`}
+>
+  <span class="text-zinc-400 dark:text-zinc-500 font-normal">#</span>
+  <span class="tracking-wide uppercase font-semibold">{tag}</span>
+  {count !== undefined && (
+    <span class="px-1 py-0.2 bg-zinc-100 dark:bg-zinc-800 text-[10px] text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700">
+      {count}
+    </span>
+  )}
+</a>

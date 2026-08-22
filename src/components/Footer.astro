@@ -1,0 +1,72 @@
+---
+const currentYear = new Date().getFullYear();
+---
+<footer class="mt-auto border-t-2 border-zinc-900/80 dark:border-white/20 bg-white dark:bg-[#07080c] py-12 transition-colors">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+      <!-- Col 1 & 2: Architectural Schematic -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="w-7 h-7 bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center font-mono font-bold text-xs border border-zinc-900 dark:border-white">
+            LD
+          </div>
+          <span class="font-display font-bold text-zinc-900 dark:text-zinc-100 text-base">
+            LUCAS DAMASCENO // LOGBOOK
+          </span>
+        </div>
+        <p class="text-xs font-mono text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed mb-4">
+          Publicação técnica independente dedicada à engenharia de software de precisão, ferramentas CLI/TUI em Go e Rust, arquiteturas de agentes autônomos e sistemas distribuídos.
+        </p>
+        <div class="p-3 border border-dashed border-zinc-300 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/40 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 space-y-1">
+          <div>// ARCH: STATIC_ISLANDS (ASTRO_v5)</div>
+          <div>// ENGINE: TAILWIND_v4 // HIGHLIGHT: SHIKI_TOKYO_NIGHT</div>
+          <div>// REPOSITORIES_ATTACHED: 22_PROJECTS</div>
+        </div>
+      </div>
+
+      <!-- Col 3: Directory -->
+      <div>
+        <h4 class="text-xs font-mono uppercase font-bold text-zinc-900 dark:text-zinc-200 mb-3 pb-1 border-b border-zinc-200 dark:border-zinc-800">
+          // DIRETÓRIO
+        </h4>
+        <ul class="space-y-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+          <li><a href="/" class="hover:text-blue-600 dark:hover:text-emerald-400 transition-colors">&gt; 01. ÍNDICE GERAL</a></li>
+          <li><a href="/blog" class="hover:text-blue-600 dark:hover:text-emerald-400 transition-colors">&gt; 02. DOSSIÊS TÉCNICOS</a></li>
+          <li><a href="/tags" class="hover:text-blue-600 dark:hover:text-emerald-400 transition-colors">&gt; 03. TAXONOMIA</a></li>
+          <li><a href="/about" class="hover:text-blue-600 dark:hover:text-emerald-400 transition-colors">&gt; 04. SOBRE O AUTOR</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Network -->
+      <div>
+        <h4 class="text-xs font-mono uppercase font-bold text-zinc-900 dark:text-zinc-200 mb-3 pb-1 border-b border-zinc-200 dark:border-zinc-800">
+          // TRANSMISSÃO
+        </h4>
+        <ul class="space-y-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+          <li>
+            <a href="https://github.com/lucas-damasceno-dev" target="_blank" rel="noopener" class="hover:text-blue-600 dark:hover:text-emerald-400 transition-colors flex items-center justify-between">
+              <span>GITHUB://SRC</span>
+              <span>↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="/rss.xml" class="hover:text-amber-600 dark:hover:text-amber-400 transition-colors flex items-center justify-between">
+              <span>RSS://XML_STREAM</span>
+              <span>📡</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom line -->
+    <div class="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-zinc-500">
+      <div>
+        © {currentYear} LUCAS DAMASCENO • LICENÇA MIT // CC-BY-4.0
+      </div>
+      <div>
+        FEIRA DE SANTANA, PE — BRASIL
+      </div>
+    </div>
+  </div>
+</footer>

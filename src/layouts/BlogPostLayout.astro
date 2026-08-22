@@ -1,0 +1,98 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import TagBadge from '../components/TagBadge.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ReadingControls from '../components/ReadingControls.astro';
+import { formatDate, formatFullDate } from '../utils/formatDate';
+import { getReadingTime } from '../utils/readingTime';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headings: { depth: number; slug: string; text: string }[];
+}
+
+const { post, headings } = Astro.props;
+const { title, description, pubDate, tags, author } = post.data;
+const readingTime = getReadingTime(post.body || '');
+---
+<BaseLayout title={`${title} | LUCAS DAMASCENO // LOGBOOK`} description={description} article={true}>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+    <!-- Main article container -->
+    <article class="lg:col-span-8 min-w-0">
+      <!-- Breadcrumb / Back link -->
+      <div class="mb-6">
+        <a href="/blog" class="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-emerald-400 transition-colors">
+          ← // RETORNAR AO ÍNDICE DE DOSSIÊS
+        </a>
+      </div>
+
+      <!-- Dossier Header Section -->
+      <header class="mb-10 pb-8 border-b-2 border-zinc-900/80 dark:border-white/20">
+        <!-- Top Metadata Stamp -->
+        <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-zinc-500 dark:text-zinc-400 pb-3 mb-6 border-b border-dashed border-zinc-300 dark:border-zinc-800">
+          <div class="flex items-center gap-2 font-bold text-zinc-900 dark:text-zinc-200">
+            <span class="px-1.5 py-0.5 bg-zinc-900 text-white dark:bg-white dark:text-black font-bold">
+              DOC_REF: {post.id}
+            </span>
+            <span>STATUS: VERIFIED</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span>PUBLICADO: {formatFullDate(pubDate)}</span>
+            <span>•</span>
+            <span class="text-blue-600 dark:text-emerald-400 font-bold">{readingTime}</span>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          {tags.map((tag) => (
+            <TagBadge tag={tag} />
+          ))}
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-2xl sm:text-4xl font-display font-bold text-zinc-900 dark:text-zinc-100 tracking-tight leading-tight mb-4">
+          {title}
+        </h1>
+
+        <!-- Abstract/Lead -->
+        <div class="p-4 border-l-4 border-zinc-900 dark:border-white bg-zinc-100 dark:bg-[#12151f] text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed font-sans italic shadow-xs">
+          <span class="font-mono font-bold not-italic text-xs block text-zinc-500 mb-1">// RESUMO EXECUTIVO:</span>
+          {description}
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <div class="prose dark:prose-invert sm:prose-lg max-w-none">
+        <slot />
+      </div>
+
+      <!-- Author Box & Engineering Verification -->
+      <div class="mt-14 pt-8 border-t-2 border-zinc-900/80 dark:border-white/20">
+        <div class="p-6 border border-zinc-900/80 dark:border-white/20 bg-white dark:bg-[#11131c] shadow-tactile flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div class="w-12 h-12 bg-zinc-900 text-white dark:bg-white dark:text-black flex items-center justify-center font-mono font-bold text-lg shrink-0 border border-zinc-900 dark:border-white">
+            LD
+          </div>
+          <div>
+            <div class="flex items-center gap-2 font-mono text-xs font-bold text-zinc-900 dark:text-zinc-100 mb-1">
+              <span>AUTOR: LUCAS DAMASCENO</span>
+              <span class="text-emerald-600 dark:text-emerald-400 font-mono">• ENG_VERIFIED</span>
+            </div>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 font-sans leading-relaxed">
+              Engenheiro de software focado em infraestrutura, ferramentas de linha de comando de alta performance e arquitetura de inteligência artificial. Conheça os códigos fontes no <a href="https://github.com/lucas-damasceno-dev" target="_blank" rel="noopener" class="text-blue-600 dark:text-emerald-400 font-bold hover:underline">GitHub</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sidebar / Table of Contents -->
+    <aside class="hidden lg:block lg:col-span-4">
+      <TableOfContents headings={headings} />
+    </aside>
+  </div>
+
+  <!-- Floating Reading Controls -->
+  <ReadingControls />
+</BaseLayout>
